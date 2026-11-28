@@ -4,12 +4,12 @@ import { DefineComponent } from "./api/DefineComponent";
 import type { IInjectInfo } from "./api/InstanceInject/injectInfo";
 import { RootComponent } from "./api/RootComponent";
 import { navigateBack, navigateTo, redirectTo } from "./api/wxSugar";
+import { configure } from "./config";
 import type { CreateComponentDoc } from "./types/CreateComponentDoc";
 import type { DetailedType } from "./types/DetailedType";
 import type { ExtendComponentType } from "./types/ExtendComponentType";
-export { configure } from "./config";
+import { debounce, deepClone, deepEqual, isEmptyObject, nonNullable, throttle, typeEqual } from "./utils/_utils";
 export type { AnnilConfig, AnnilConfigOptions, UndefinedStoreValuePolicy } from "./config";
-export * from "./utils/_utils";
 
 export type {
   Bubbles,
@@ -35,14 +35,22 @@ export type {
 
 export {
   ChunkComponent,
+  configure,
   type CreateComponentDoc,
   CustomComponent,
+  debounce,
+  deepClone,
+  deepEqual,
   DefineComponent,
   type DetailedType,
   type ExtendComponentType,
   type IInjectInfo,
+  isEmptyObject,
   navigateBack,
   navigateTo,
+  nonNullable,
   redirectTo,
   RootComponent,
+  throttle,
+  typeEqual,
 };

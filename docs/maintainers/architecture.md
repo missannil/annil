@@ -13,6 +13,11 @@ Annil 是微信小程序原生 `Component` 的 TypeScript 增强层，不建立�
 
 页面也通过 `Component` 注册；`isPage`、路径检查和页面生命周期映射共同表达页面语义。
 
+运行时公共出口应先本地导入，再从 `src/index.ts` 导出本地绑定。避免运行时代码使用
+`export { value } from "..."` 或 `export * from "..."`：微信开发者工具 `build-npm`
+会将重导出转换为 getter，后续模块加载可能复用其临时变量并使 getter 返回错误值。
+`export type { ... } from "..."` 不产生运行时导出，可以继续使用；ESLint 会检查该约定。
+
 ## 2. 组件构建职责
 
 - `RootComponent`：声明宿主的外部属性、公共状态、事件、方法和生命周期。

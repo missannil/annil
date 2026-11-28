@@ -48,4 +48,22 @@ export default defineConfig([
       ],
     },
   },
+  {
+    files: ["src/**/*.ts"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "ExportNamedDeclaration[source][exportKind='value']",
+          message:
+            "Import runtime values locally and export the local bindings. WeChat DevTools build-npm can make re-export getters read a reused temporary binding; type-only exports are safe.",
+        },
+        {
+          selector: "ExportAllDeclaration[source]",
+          message:
+            "Import runtime values locally and export the local bindings instead of using export-star syntax; WeChat DevTools build-npm can reuse its temporary binding.",
+        },
+      ],
+    },
+  },
 ]);

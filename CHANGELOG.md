@@ -4,6 +4,17 @@
 
 * 解决DetailedType不接收接口类型的错误 ([ae8acbf](https://github.com/missannil/annil/commit/ae8acbfc2e62f99db565c448ad9253aa549e78bb))
 
+## [2.0.0](https://github.com/missannil/annil/compare/v1.19.0...v2.0.0) (2026-11-28)
+
+
+### ⚠ BREAKING CHANGES
+
+* replace instanceConfig.setInjectInfo with configure({ instance: { injectInfo } }).
+
+### Features
+
+* unify Annil global configuration API ([#321](https://github.com/missannil/annil/issues/321)) ([4cb2c2f](https://github.com/missannil/annil/commit/4cb2c2fcf6db3c7654a275f36e26f962de23d053))
+
 ## [1.19.0](https://github.com/missannil/annil/compare/v1.18.4...v1.19.0) (2026-10-01)
 
 

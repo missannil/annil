@@ -1,5 +1,5 @@
 import { typeEqual } from "../../../../utils/typeEqual";
-import type { IInjectAllData } from "../../../InstanceInject/instanceConfig";
+import type { IInjectAllData } from "../../../InstanceInject/injectInfo";
 import { RootComponent } from "../..";
 
 /**

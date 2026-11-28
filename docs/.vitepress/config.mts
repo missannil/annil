@@ -38,11 +38,18 @@ export default defineConfig({
           ]
         },
         {
+          text: '运行时配置',
+          'collapsed': false,
+          items: [
+            { text: 'configure', link: '/api/configuration' },
+          ]
+        },
+        {
           text: '组件注入',
           'collapsed': false,
           items: [
-            { text: 'IInjectInfo', link: '/api/instance-config#typescript-类型增强' },
-            { text: 'instanceConfig', link: '/api/instance-config' },
+            { text: 'IInjectInfo', link: '/api/global-injection#typescript-类型增强' },
+            { text: 'instance.injectInfo', link: '/api/global-injection' },
           ]
         },
 

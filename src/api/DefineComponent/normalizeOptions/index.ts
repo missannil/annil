@@ -1,8 +1,8 @@
 import type { Func } from "hry-types";
 import { BBeforeCreate } from "../../../behaviors/BbeforeCreated";
 import { BthrottleDebounce } from "../../../behaviors/BthrottleDebounce";
+import { getAnnilConfig } from "../../../config";
 import { applyDebounceAndThrottle } from "../../../utils/applyDebounceAndThrottle";
-import { instanceConfig } from "../../InstanceInject/instanceConfig";
 import type { ComputedConstraint } from "../../RootComponent/Computed/ComputedConstraint";
 import type { DataConstraint } from "../../RootComponent/Data/DataConstraint";
 import type { LifetimesConstraint } from "../../RootComponent/Lifetimes/LifetimesConstraint";
@@ -86,7 +86,7 @@ export function normalizeOptions(
     options: {},
   };
   // 处理注入的实例配置项
-  injectInfoHandler(finalOptionsForComponent, instanceConfig.injectInfo);
+  injectInfoHandler(finalOptionsForComponent, getAnnilConfig().instance.injectInfo);
   /**
    * 为了更高的效率,在处理rootComponentOption和subComponentsOption数据时,把相同字段配置(pageLifetimes，lifetimes,watch,observers)收集到funcOptions中。
    * 后续再一起处理这些字段,整合进finalOptionsForComponent配置中。即funcConfig是一个临时中介对象。

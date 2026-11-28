@@ -3,12 +3,18 @@
 import { load, render } from "miniprogram-simulate";
 import { observable } from "mobx";
 import path from "path";
+import { configure } from "../../../src";
 
 export const storeUser = observable({
   age: 20,
 });
 
-test("store getter返回undefined时console.warn警告且字段不可响应", () => {
+afterEach(() => {
+  configure({ store: { undefinedValue: "warn" } });
+  jest.restoreAllMocks();
+});
+
+test("按配置切换undefined警告但字段始终不注册reaction", () => {
   const warnSpy = jest.spyOn(console, "warn").mockImplementation(() => void 0);
 
   const id = load(path.resolve(__dirname, "undefinedReturn"));
@@ -39,5 +45,22 @@ test("store getter返回undefined时console.warn警告且字段不可响应", ()
   expect(comp.instance.data.undefinedField).toBeUndefined();
   expect(comp.instance.data.age).toBe(101);
 
-  warnSpy.mockRestore();
+  comp.detach();
+  storeUser.age = 20;
+  configure({ store: { undefinedValue: "ignore" } });
+  warnSpy.mockClear();
+
+  comp.attach(parent);
+
+  expect(warnSpy).not.toHaveBeenCalledWith(
+    expect.stringContaining("store字段 undefinedField 的getter函数返回了undefined，该字段将不会被注册为响应式字段。"),
+  );
+  expect(comp.instance.data.undefinedField).toBeUndefined();
+  expect((comp.instance.disposer as unknown as Record<string, unknown>).undefinedField).toBeUndefined();
+  expect(comp.instance.data.age).toBe(20);
+
+  storeUser.age = 101;
+  expect(comp.instance.data.undefinedField).toBeUndefined();
+  expect(comp.instance.data.age).toBe(101);
+  comp.detach();
 });

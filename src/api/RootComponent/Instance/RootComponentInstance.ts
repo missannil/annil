@@ -8,7 +8,7 @@ import type { _SimplifyIntersection } from "hry-types";
 import type { WMComponentInstance, WMInstanceMethods, WMPageInstance } from "../../../types/OfficialTypeAlias";
 import type { Simplify } from "../../../types/Simplify";
 import type { OptionsInnerFields } from "../../DefineComponent/normalizeOptions";
-import type { IInjectAllData, IInjectMethods } from "../../InstanceInject/instanceConfig";
+import type { IInjectAllData, IInjectMethods } from "../../InstanceInject/injectInfo";
 import type { GenerateCustomEventMethods } from "./CustomEventMethods";
 import type { CustomSetData } from "./CustomSetData";
 export type RootComponentInstance<

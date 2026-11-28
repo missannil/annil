@@ -7,10 +7,14 @@
 - [CustomComponent](./custom-component.md)
 - [ChunkComponent](./chunk-component.md)
 
+## 运行时配置
+
+- [configure](./configuration.md)
+
 ## 实例注入
 
-- [instanceConfig](./instance-config.md)
-- [IInjectInfo](./instance-config.md#typescript-类型增强)
+- [instance.injectInfo](./global-injection.md)
+- [IInjectInfo](./global-injection.md#typescript-类型增强)
 
 ## 包装函数
 

@@ -65,7 +65,7 @@ store 必须先于 computed；computed 初始化完成前，watch 不能按普�
 
 ## 6. 全局状态与内部协议
 
-`instanceConfig` 是模块级单例，在 `DefineComponent` 执行时读取。注入先合并，本地配置后合并；普通同名字段由本地配置覆盖，behaviors 追加。
+`configure` 管理模块级全局配置。`instance.injectInfo` 在 `DefineComponent` 执行时读取；注入先合并，本地配置后合并，普通同名字段由本地配置覆盖，behaviors 追加。`store.undefinedValue` 在 store 注册时读取，只影响尚未执行的注册，不会重建已注册的 reaction。
 
 computed 缓存、watch 旧值、暂存处理器、store disposer 和节流防抖状态属于内部协议，不是消费项目扩展点。
 
@@ -85,7 +85,7 @@ computed 缓存、watch 旧值、暂存处理器、store disposer 和节流防�
 - 组件文档或前缀协议变化；
 - runtime pipeline 阶段或生命周期顺序变化；
 - 类型返回值与运行时返回值关系变化；
-- 新增全局状态、behavior 或原生 API 劫持；
+- 新增全局状态、公共运行时配置、behavior 或原生 API 劫持；
 - computed、watch、store 的协作不变量变化。
 
 不改变公共行为和上述边界的局部重构不更新本文。

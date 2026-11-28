@@ -1,12 +1,14 @@
 import { ChunkComponent } from "./api/ChunkComponent";
 import { CustomComponent } from "./api/CustomComponent";
 import { DefineComponent } from "./api/DefineComponent";
-import { type IInjectInfo, instanceConfig } from "./api/InstanceInject/instanceConfig";
+import type { IInjectInfo } from "./api/InstanceInject/injectInfo";
 import { RootComponent } from "./api/RootComponent";
 import { navigateBack, navigateTo, redirectTo } from "./api/wxSugar";
 import type { CreateComponentDoc } from "./types/CreateComponentDoc";
 import type { DetailedType } from "./types/DetailedType";
 import type { ExtendComponentType } from "./types/ExtendComponentType";
+export { configure } from "./config";
+export type { AnnilConfig, AnnilConfigOptions, UndefinedStoreValuePolicy } from "./config";
 export * from "./utils/_utils";
 
 export type {
@@ -39,7 +41,6 @@ export {
   type DetailedType,
   type ExtendComponentType,
   type IInjectInfo,
-  instanceConfig,
   navigateBack,
   navigateTo,
   redirectTo,

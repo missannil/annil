@@ -30,18 +30,3 @@ export type IInjectStore = StoreConstraint extends IInjectInfo["store"] ? {}
   : MapReturnType<NonNullable<IInjectInfo["store"]>>;
 
 export type IInjectMethods = MethodsConstraint extends IInjectInfo["methods"] ? {} : IInjectInfo["methods"];
-
-/**
- * 实例配置接口
- */
-class InstanceConfig {
-  private info: { injectInfo?: IInjectInfo } = {};
-  public get injectInfo() {
-    return this.info.injectInfo;
-  }
-  public setInjectInfo(info: IInjectInfo | undefined) {
-    if (info) this.info.injectInfo = info;
-  }
-}
-
-export const instanceConfig = new InstanceConfig();

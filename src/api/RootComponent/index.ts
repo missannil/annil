@@ -3,7 +3,7 @@ import type { IfExtends } from "../../types/IfExtends";
 import type { WMCompOtherOption } from "../../types/OfficialTypeAlias";
 import type { Simplify } from "../../types/Simplify";
 import type { ComponentDoc } from "../DefineComponent/returnType/ComponentDoc";
-import type { IInjectAllData, IInjectMethods, IInjectStore, InjectData } from "../InstanceInject/instanceConfig";
+import type { IInjectAllData, IInjectMethods, IInjectStore, InjectData } from "../InstanceInject/injectInfo";
 import type { ComputedConstraint } from "./Computed/ComputedConstraint";
 import type { ComputedOption } from "./Computed/ComputedOption";
 import type { GetComputedDef } from "./Computed/GetComputedDef";

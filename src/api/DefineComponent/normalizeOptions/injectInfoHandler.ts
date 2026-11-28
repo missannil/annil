@@ -1,5 +1,5 @@
 import type { IInjectInfo } from "../../..";
-import type { InjectKey } from "../../InstanceInject/instanceConfig";
+import type { InjectKey } from "../../InstanceInject/injectInfo";
 import type { FinalOptionsOfComponent } from ".";
 /**
  * 把injectInfo字段合并到finalOptionsForComponent

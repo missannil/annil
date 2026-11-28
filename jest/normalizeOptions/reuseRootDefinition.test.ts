@@ -2,7 +2,7 @@
 // annil disable suggestInternalData
 import "miniprogram-simulate";
 
-import { type IInjectInfo, instanceConfig, RootComponent } from "../../src";
+import { configure, type IInjectInfo, RootComponent } from "../../src";
 import type { ChunkComponentDefinitionRuntime } from "../../src/api/ChunkComponent/ChunkComponentDefinitionRuntime";
 import { normalizeOptions } from "../../src/api/DefineComponent/normalizeOptions";
 import type { CustomEventConstraint } from "../../src/api/RootComponent/CustomEvents/CustomEventConstraint";
@@ -39,7 +39,11 @@ describe("normalizeOptions", () => {
         injected: "value",
       },
     };
-    instanceConfig.setInjectInfo(injectInfo as unknown as IInjectInfo);
+    configure({
+      instance: {
+        injectInfo: injectInfo as unknown as IInjectInfo,
+      },
+    });
 
     const rootComponent = RootComponent()({
       data: {

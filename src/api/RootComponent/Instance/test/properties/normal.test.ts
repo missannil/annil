@@ -3,7 +3,7 @@
 import type { _SimplifyIntersection } from "hry-types";
 import { type DetailedType, RootComponent } from "../../../../..";
 import { typeEqual } from "../../../../../utils/typeEqual";
-import type { IInjectAllData } from "../../../../InstanceInject/instanceConfig";
+import type { IInjectAllData } from "../../../../InstanceInject/injectInfo";
 
 // 组件时
 RootComponent()({

@@ -1,7 +1,7 @@
 import type { _SimplifyIntersection } from "hry-types";
 import type { DetailedType } from "../../../../types/DetailedType";
 import { typeEqual } from "../../../../utils/typeEqual";
-import type { IInjectAllData } from "../../../InstanceInject/instanceConfig";
+import type { IInjectAllData } from "../../../InstanceInject/injectInfo";
 import { RootComponent } from "../..";
 import { type Mock_User } from "./normalRequired.test";
 

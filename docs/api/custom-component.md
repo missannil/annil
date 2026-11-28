@@ -355,7 +355,7 @@ CustomComponent<Root, CompDoc>()({
 
 **类型** `CustomWatchOption` · **是否必填** 否
 
-可监听范围包括：子组件 `data`、`store`、`computed` 字段，根组件的 `properties`、`data`、`store`、`computed` 字段，以及通过 `instanceConfig` 注入的 store 字段。
+可监听范围包括：子组件 `data`、`store`、`computed` 字段，根组件的 `properties`、`data`、`store`、`computed` 字段，以及通过 `configure({ instance: { injectInfo } })` 注入的 store 字段。
 
 ```ts
 CustomComponent<Root, CompDoc>()({

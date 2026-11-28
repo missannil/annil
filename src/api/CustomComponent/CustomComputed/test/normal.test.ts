@@ -2,7 +2,7 @@ import { typeEqual } from "../../../../utils/typeEqual";
 
 import type { _SimplifyIntersection } from "hry-types";
 import type { CreateComponentDoc } from "../../../../types/CreateComponentDoc";
-import type { IInjectAllData } from "../../../InstanceInject/instanceConfig";
+import type { IInjectAllData } from "../../../InstanceInject/injectInfo";
 import type { Mock_User } from "../../../RootComponent/Properties/test/normalRequired.test";
 import { CustomComponent } from "../..";
 

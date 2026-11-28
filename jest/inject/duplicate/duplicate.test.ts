@@ -2,7 +2,7 @@
 // annil disable suggestInternalData
 import simulate from "miniprogram-simulate";
 import path from "path";
-import { instanceConfig } from "../../../src";
+import { configure } from "../../../src";
 import { BBeforeCreate } from "../../../src/behaviors/BbeforeCreated";
 
 import { BthrottleDebounce } from "../../../src/behaviors/BthrottleDebounce";
@@ -17,29 +17,33 @@ const behavior = Behavior({});
 
 // 注入options配置
 // @ts-ignore
-instanceConfig.setInjectInfo({
-  options: {
-    addGlobalClass: true,
-    multipleSlots: true,
-    pureDataPattern: /^_/,
-    virtualHost: true,
-  },
-  data: {
-    injectStr: "string",
-    injectNum: 123,
-  },
-  methods: {
-    injectMethodA(data: string) {
-      return data;
+configure({
+  instance: {
+    injectInfo: {
+      options: {
+        addGlobalClass: true,
+        multipleSlots: true,
+        pureDataPattern: /^_/,
+        virtualHost: true,
+      },
+      data: {
+        injectStr: "string",
+        injectNum: 123,
+      },
+      methods: {
+        injectMethodA(data: string) {
+          return data;
+        },
+        injectMethodB(data: number) {
+          return data;
+        },
+      },
+      store: {
+        injectTheme: () => "dark",
+      },
+      behaviors: [behavior],
     },
-    injectMethodB(data: number) {
-      return data;
-    },
   },
-  store: {
-    injectTheme: () => "dark",
-  },
-  behaviors: [behavior],
 });
 
 describe("inject数据被组件数据覆盖", () => {

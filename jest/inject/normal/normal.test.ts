@@ -3,7 +3,7 @@
 import simulate from "miniprogram-simulate";
 import { observable } from "mobx";
 import path from "path";
-import { instanceConfig } from "../../../src";
+import { configure } from "../../../src";
 
 export const checkData = {
   options: {},
@@ -23,15 +23,26 @@ const store = observable({
   },
 });
 // 注入options配置
-// @ts-ignore
-instanceConfig.setInjectInfo({
-  options,
-  data: {
-    injectStr: "string",
-    injectNum: 123,
-  },
-  store: {
-    injectTheme: () => store.themeMode,
+configure({
+  instance: {
+    injectInfo: {
+      options,
+      data: {
+        injectStr: "string",
+        injectNum: 123,
+      },
+      store: {
+        injectTheme: () => store.themeMode,
+      },
+      methods: {
+        injectMethodA(data: string) {
+          return data;
+        },
+        injectMethodB(data: number) {
+          return data;
+        },
+      },
+    },
   },
 });
 

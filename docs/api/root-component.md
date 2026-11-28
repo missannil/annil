@@ -149,7 +149,7 @@ RootComponent()({
 
 ::: warning 警告
 
-- 返回值为undefined时,控制台打印警告,该子字段被忽略。
+- getter 首次返回 `undefined` 时，该字段会被跳过，不会加入 `setData`，也不会注册 reaction。默认会打印警告；可通过 [`configure`](./configuration.md) 设置 `store.undefinedValue: "ignore"` 静默跳过。静默不会改变注册行为，该值之后变为非 `undefined` 也不会自动建立 reaction。
 
 - getter中没有依赖响应式数据时,控制台报错,因为没有意义。
 
@@ -569,7 +569,7 @@ RootComponent()({
 
 **类型** `WatchOption` · **是否必填** 否
 
-监听所有数据字段（含 `properties`、`data`、`store`、`computed`）的变化。其中 `store` 包括组件自身定义的 store 和通过 `instanceConfig.setInjectInfo()` 全局注入的 store 字段。key的规则与observers相同，不同点在于`watch` 只在数据**真正变化**时触发，且回调参数`(newVal, oldVal)`加入了旧值。
+监听所有数据字段（含 `properties`、`data`、`store`、`computed`）的变化。其中 `store` 包括组件自身定义的 store 和通过 `configure({ instance: { injectInfo } })` 全局注入的 store 字段。key的规则与observers相同，不同点在于`watch` 只在数据**真正变化**时触发，且回调参数`(newVal, oldVal)`加入了旧值。
 
 源码：[WatchOption](https://github.com/missannil/annil/blob/main/src/api/RootComponent/Watch/WatchOption.ts)
 
@@ -643,18 +643,22 @@ RootComponent()({
 
 ##### 监听注入的 store 字段
 
-通过 `instanceConfig.setInjectInfo()` 全局注入的 store 字段同样可被 `watch` 监听：
+通过 `configure({ instance: { injectInfo } })` 全局注入的 store 字段同样可被 `watch` 监听：
 
 ```ts
-import { instanceConfig } from "annil";
+import { configure } from "annil";
 import { observable } from "mobx";
 
 // 全局注入 store
 const themeStore = observable({ theme: "light" as "dark" | "light" });
 
-instanceConfig.setInjectInfo({
-  store: {
-    injectTheme: () => themeStore.theme,
+configure({
+  instance: {
+    injectInfo: {
+      store: {
+        injectTheme: () => themeStore.theme,
+      },
+    },
   },
 });
 

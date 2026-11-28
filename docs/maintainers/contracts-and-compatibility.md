@@ -22,7 +22,7 @@
 - 四个组件构建 API 的合法调用形状；
 - 用户可观察的 `ComponentDoc`、`PageDoc` 和实例类型；
 - 公共事件标签、`DetailedType`、`typeEqual`；
-- `instanceConfig` 的设置与覆盖语义；
+- `configure` 的配置分组、`instance.injectInfo` 设置与覆盖语义；
 - 类型化导航的参数、编码和回传语义；
 - 文档承诺且由当前实现或测试支持的运行时行为。
 

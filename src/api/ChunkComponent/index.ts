@@ -1,6 +1,6 @@
 import type { IfAllExtends } from "hry-types";
 import type { WMCompOtherOption } from "../../types/OfficialTypeAlias";
-import type { IInjectAllData, IInjectMethods, IInjectStore } from "../InstanceInject/instanceConfig";
+import type { IInjectAllData, IInjectMethods, IInjectStore } from "../InstanceInject/injectInfo";
 import type { GetComputedDef } from "../RootComponent/Computed/GetComputedDef";
 import type { GenerateCustomEventMethods } from "../RootComponent/Instance/CustomEventMethods";
 import type { RootComponentInstance } from "../RootComponent/Instance/RootComponentInstance";

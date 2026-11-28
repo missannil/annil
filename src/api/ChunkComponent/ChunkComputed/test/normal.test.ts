@@ -1,6 +1,6 @@
 import type { Simplify } from "../../../../types/Simplify";
 import { typeEqual } from "../../../../utils/typeEqual";
-import type { IInjectAllData } from "../../../InstanceInject/instanceConfig";
+import type { IInjectAllData } from "../../../InstanceInject/injectInfo";
 import { ChunkComponent } from "../..";
 import type { Mock_RootDoc } from "./mock";
 

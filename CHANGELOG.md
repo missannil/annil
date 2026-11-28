@@ -4,6 +4,13 @@
 
 * 解决DetailedType不接收接口类型的错误 ([ae8acbf](https://github.com/missannil/annil/commit/ae8acbfc2e62f99db565c448ad9253aa549e78bb))
 
+## [2.0.1](https://github.com/missannil/annil/compare/v2.0.0...v2.0.1) (2026-11-28)
+
+
+### Bug Fixes
+
+* keep runtime exports stable in Mini Program builds ([#323](https://github.com/missannil/annil/issues/323)) ([634d999](https://github.com/missannil/annil/commit/634d99958e52cdc4760193989e8709fac38b7a30))
+
 ## [2.0.0](https://github.com/missannil/annil/compare/v1.19.0...v2.0.0) (2026-11-28)
 
 
